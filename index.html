@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Card CRO – KreditPlus #YakinBisa</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFD500;--b:#1E9BD7;--r:#E2231A;--ink:#12324a;--line:#e6dca0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:#fff8d6;color:var(--ink)}
+header{background:var(--y);padding:14px 20px;display:flex;align-items:center;gap:12px;border-bottom:4px solid var(--b)}
+header b{font-size:18px;color:var(--b)} header span{color:var(--r)}
+.wrap{max-width:1100px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:340px 1fr;gap:24px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;align-self:start}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff}
+input[type=range]{padding:0;border:0}
+input:focus,select:focus{outline:none;border-color:var(--b)}
+small.h{color:#6b7b86;font-size:11px;line-height:1.4;display:block;margin-top:4px}
+.btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:var(--r);color:#fff;font:700 15px 'Poppins',sans-serif;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.msg{color:var(--r);font-size:12px;margin-top:6px;min-height:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stage{display:flex;justify-content:center;overflow:hidden}
+
+/* ===== KARTU 540x675 (export 2x = 1080x1350) ===== */
+#card{--bg:#FFD500;--plate:#1E9BD7;--platet:#fff;--fund:#E2231A;--fundt:#fff;--hash:#E2231A;--ttl:#1E9BD7;--acc:#1E9BD7;
+  width:540px;height:675px;background:var(--bg);position:relative;overflow:hidden;font-family:'Poppins',sans-serif;transform-origin:top left}
+#card[data-tier=berkelas]{--bg:linear-gradient(160deg,#2db3ee,#0a5a8a);--plate:#FFD500;--platet:#12324a;--fund:#E2231A;--fundt:#fff;--hash:#FFD500;--ttl:#fff;--acc:#1E9BD7}
+#card[data-tier=juara]{--bg:linear-gradient(160deg,#E2231A,#8f0f09);--plate:linear-gradient(90deg,#f5b800,#ffe45c,#f5b800);--platet:#7a0d08;--fund:#FFD500;--fundt:#8f0f09;--hash:#FFD500;--ttl:#FFD500;--acc:#E2231A}
+.c1,.c2{position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.c1{width:260px;height:260px;right:-80px;top:-90px}.c2{width:180px;height:180px;left:-70px;bottom:120px}
+.top{position:absolute;left:26px;right:26px;top:22px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.pill{background:#fff;border-radius:12px;padding:5px 12px;display:flex;align-items:center;height:46px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.pill img{height:32px}
+.fallback-logo{font-weight:800;font-size:24px;color:var(--b);letter-spacing:-1px}.fallback-logo i{color:var(--r)}
+.tier{background:var(--plate);color:var(--platet);font-weight:800;font-size:13px;letter-spacing:1px;padding:9px 16px;border-radius:30px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.tier s{text-decoration:none;margin-left:6px;letter-spacing:2px}
+.photo{position:absolute;left:26px;top:86px;width:320px;height:410px;border-radius:22px;border:7px solid #fff;
+  background:#e9eef2 center 20%/cover no-repeat;box-shadow:0 12px 28px rgba(0,0,0,.28);z-index:2;display:flex;align-items:center;justify-content:center;color:#97a7b2;font-size:13px;text-align:center}
+.float{position:absolute;left:318px;width:198px;z-index:4;display:flex;flex-direction:column;gap:10px;top:116px}
+.fc{background:#fff;border-radius:14px;padding:9px 13px;border-left:7px solid var(--acc);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.fc small{display:block;font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:#6b7b86}
+.fc span{display:block;font-size:14px;font-weight:800;color:var(--ink);line-height:1.2;word-break:break-word}
+.fc.big{background:var(--fund);border-left-color:#fff;padding:11px 13px}
+.fc.big small{color:var(--fundt);opacity:.9}.fc.big span{color:var(--fundt);font-size:21px;line-height:1.1}
+.plate{position:absolute;left:26px;right:26px;top:512px;height:64px;border-radius:16px;background:var(--plate);color:var(--platet);z-index:3;
+  display:flex;flex-direction:column;justify-content:center;padding:0 22px;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.plate small{font-size:10px;font-weight:700;letter-spacing:2px;opacity:.85}
+.plate b{font-size:26px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hash{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:var(--hash);font-weight:800;font-style:italic;font-size:32px;z-index:3;line-height:1}
+.hash em{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:3px;color:var(--ttl);margin-bottom:4px}
+</style>
+</head>
+<body>
+<header><b>kredit<span>plus</span></b><div style="font-size:14px;font-weight:700">Sales Card Generator · Tim CRO</div></header>
+
+<div class="wrap">
+  <div class="panel">
+    <label>Foto (upload dari perangkat)</label>
+    <input type="file" id="file" accept="image/*">
+    <label>…atau link Google Drive</label>
+    <input id="gdrive" placeholder="https://drive.google.com/file/d/xxxx/view">
+    <small class="h">Akses file harus "Anyone with the link".</small>
+    <div class="msg" id="msg"></div>
+    <label>Posisi vertikal foto</label>
+    <input type="range" id="pos" min="0" max="100" value="20">
+
+    <label>Nama</label><input id="nama" value="Nama CRO">
+    <div class="row2">
+      <div><label>Jumlah Jualan (unit)</label><input id="unit" type="number" min="0" value="6"></div>
+      <div><label>Kategori</label>
+        <select id="tier"><option value="auto">Otomatis</option><option value="keren">CRO Keren</option><option value="berkelas">CRO Berkelas</option><option value="juara">CRO Juara</option></select></div>
+    </div>
+    <small class="h" id="rule"></small>
+    <label>Total Funding (Rp)</label><input id="fund" inputmode="numeric" value="1500000000">
+    <label>Barang yang Dijual</label><input id="barang" value="Mobil">
+    <label>Program</label><input id="program" value="Multiguna">
+    <button class="btn" id="dl">⬇ Download JPEG</button>
+  </div>
+
+  <div class="stage"><div id="fit">
+    <div id="card" data-tier="keren">
+      <div class="c1"></div><div class="c2"></div>
+      <div class="top">
+        <div class="pill"><img id="logo" src="logo.png" alt="KreditPlus" crossorigin="anonymous"></div>
+        <div class="tier"><span id="o-tier"></span><s id="o-star"></s></div>
+      </div>
+      <div class="photo" id="photo">Foto belum dipilih</div>
+      <div class="float">
+        <div class="fc big"><small>TOTAL FUNDING</small><span id="o-fund"></span></div>
+        <div class="fc"><small>JUMLAH JUALAN</small><span id="o-unit"></span></div>
+        <div class="fc"><small>BARANG</small><span id="o-barang"></span></div>
+        <div class="fc"><small>PROGRAM</small><span id="o-program"></span></div>
+      </div>
+      <div class="plate"><small>APRESIASI TIM CRO</small><b id="o-nama"></b></div>
+      <div class="hash"><em>KREDITPLUS</em>#YakinBisa</div>
+    </div>
+  </div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+// === ATUR BATAS JUMLAH JUALAN DI SINI ===
+const TIERS = {
+  keren:    {name:'CRO KEREN',    min:0,  stars:'★'},
+  berkelas: {name:'CRO BERKELAS', min:5,  stars:'★★'},
+  juara:    {name:'CRO JUARA',    min:10, stars:'★★★'}
+};
+const $ = id => document.getElementById(id);
+const rp = v => 'Rp ' + new Intl.NumberFormat('id-ID').format(parseInt(String(v).replace(/\D/g,'')) || 0);
+$('rule').textContent = `Otomatis: Keren ${TIERS.keren.min}–${TIERS.berkelas.min-1} unit, Berkelas ${TIERS.berkelas.min}–${TIERS.juara.min-1} unit, Juara ≥ ${TIERS.juara.min} unit.`;
+
+function render(){
+  const u = parseInt($('unit').value) || 0;
+  let t = $('tier').value;
+  if(t === 'auto') t = u >= TIERS.juara.min ? 'juara' : u >= TIERS.berkelas.min ? 'berkelas' : 'keren';
+  $('card').dataset.tier = t;
+  $('o-tier').textContent = TIERS[t].name; $('o-star').textContent = TIERS[t].stars;
+  $('o-nama').textContent = $('nama').value || '-';
+  $('o-nama').style.fontSize = ($('nama').value.length > 22 ? 20 : 26) + 'px';
+  $('o-unit').textContent = u + ' Unit';
+  $('o-fund').textContent = rp($('fund').value);
+  $('o-barang').textContent = $('barang').value || '-';
+  $('o-program').textContent = $('program').value || '-';
+  $('photo').style.backgroundPositionY = $('pos').value + '%';
+}
+['nama','unit','tier','fund','barang','program','pos'].forEach(i => $(i).addEventListener('input', render));
+
+function setPhoto(url){ $('photo').textContent=''; $('photo').style.backgroundImage = `url("${url}")`; }
+$('file').addEventListener('change', e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader(); r.onload = () => { setPhoto(r.result); $('msg').textContent=''; }; r.readAsDataURL(f);
+});
+$('gdrive').addEventListener('change', e => {
+  const m = e.target.value.match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);
+  if(!m){ $('msg').textContent = 'Link Google Drive tidak valid.'; return; }
+  const url = 'https://lh3.googleusercontent.com/d/' + (m[1]||m[2]) + '=w1200';
+  const t = new Image(); t.crossOrigin = 'anonymous';
+  t.onload = () => { setPhoto(url); $('msg').textContent=''; };
+  t.onerror = () => { $('msg').textContent = 'Gagal memuat. Pastikan akses "Anyone with the link", atau upload dari perangkat.'; };
+  t.src = url;
+});
+$('logo').addEventListener('error', function(){
+  const d = document.createElement('div'); d.className='fallback-logo'; d.innerHTML='kredit<i>plus</i>'; this.replaceWith(d);
+});
+
+function fit(){
+  const w = $('fit').parentElement.clientWidth, s = Math.min(1, w/540);
+  $('fit').style.width = (540*s)+'px'; $('fit').style.height = (675*s)+'px';
+  $('card').style.transform = `scale(${s})`;
+}
+window.addEventListener('resize', fit);
+
+$('dl').addEventListener('click', async () => {
+  const card = $('card'), prev = card.style.transform; card.style.transform = 'none';
+  try{
+    await document.fonts.ready;
+    const c = await html2canvas(card, {scale:2, useCORS:true, backgroundColor:null, width:540, height:675});
+    const a = document.createElement('a');
+    a.download = `SalesCard_${($('nama').value||'CRO').trim().replace(/\s+/g,'_')}_YakinBisa.jpg`;
+    a.href = c.toDataURL('image/jpeg', 0.95); a.click();
+  }catch(e){ alert('Gagal membuat gambar: ' + e.message); }
+  card.style.transform = prev;
+});
+render(); fit();
+</script>
+</body>
+</html>
