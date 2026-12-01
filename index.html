@@ -72,7 +72,8 @@ small.h{color:#6b7b86;font-size:11px;line-height:1.4;display:block;margin-top:4p
     <label>Kategori</label>
     <select id="tier"><option value="keren">CRO Keren</option><option value="berkelas">CRO Berkelas</option><option value="juara">CRO Juara</option></select>
     <label>Cabang</label><input id="cabang" value="Jakarta">
-    <label>Total Funding (Rp)</label><input id="fund" inputmode="numeric" value="1500000000">
+    <label>Total Funding</label><input id="fund" value="Rp 4,1 Juta">
+    <small class="h">Tulis bebas, contoh: Rp 4,1 Juta atau 1,5 Miliar.</small>
     <label>Barang yang Dijual</label><input id="barang" value="Mobil">
     <label>Program</label><input id="program" value="Multiguna">
     <button class="btn" id="dl">⬇ Download JPEG</button>
@@ -114,7 +115,8 @@ function render(){
   $('o-tier').textContent = TIERS[t].name; $('o-star').textContent = TIERS[t].stars;
   $('o-nama').textContent = $('nama').value || '-';
   $('o-nama').style.fontSize = ($('nama').value.length > 22 ? 20 : 26) + 'px';
-  $('o-fund').textContent = rp($('fund').value);
+  $('o-fund').textContent = $('fund').value.trim() || '-';
+  $('o-fund').style.fontSize = ($('fund').value.length > 16 ? 16 : 21) + 'px';
   $('o-barang').textContent = $('barang').value || '-';
   $('o-program').textContent = $('program').value || '-';
   $('o-cabang').textContent = $('cabang').value || '-';
