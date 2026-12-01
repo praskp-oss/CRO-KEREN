@@ -69,13 +69,8 @@ small.h{color:#6b7b86;font-size:11px;line-height:1.4;display:block;margin-top:4p
     <input type="range" id="pos" min="0" max="100" value="20">
 
     <label>Nama</label><input id="nama" value="Nama CRO">
-    <div class="row2">
-      <div><label>Jumlah Jualan</label><input id="unit" type="number" min="0" value="6"></div>
-      <div><label>Kategori</label>
-        <select id="tier"><option value="auto">Otomatis</option><option value="keren">CRO Keren</option><option value="berkelas">CRO Berkelas</option><option value="juara">CRO Juara</option></select></div>
-    </div>
-    <small class="h">Jumlah jualan hanya dipakai untuk menentukan kategori otomatis, tidak tampil di kartu.</small>
-    <small class="h" id="rule"></small>
+    <label>Kategori</label>
+    <select id="tier"><option value="keren">CRO Keren</option><option value="berkelas">CRO Berkelas</option><option value="juara">CRO Juara</option></select>
     <label>Cabang</label><input id="cabang" value="Jakarta">
     <label>Total Funding (Rp)</label><input id="fund" inputmode="numeric" value="1500000000">
     <label>Barang yang Dijual</label><input id="barang" value="Mobil">
@@ -105,7 +100,6 @@ small.h{color:#6b7b86;font-size:11px;line-height:1.4;display:block;margin-top:4p
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-// === ATUR BATAS JUMLAH JUALAN DI SINI ===
 const TIERS = {
   keren:    {name:'CRO KEREN',    min:0,  stars:'★'},
   berkelas: {name:'CRO BERKELAS', min:5,  stars:'★★'},
@@ -113,12 +107,9 @@ const TIERS = {
 };
 const $ = id => document.getElementById(id);
 const rp = v => 'Rp ' + new Intl.NumberFormat('id-ID').format(parseInt(String(v).replace(/\D/g,'')) || 0);
-$('rule').textContent = `Otomatis: Keren ${TIERS.keren.min}–${TIERS.berkelas.min-1} unit, Berkelas ${TIERS.berkelas.min}–${TIERS.juara.min-1} unit, Juara ≥ ${TIERS.juara.min} unit.`;
 
 function render(){
-  const u = parseInt($('unit').value) || 0;
-  let t = $('tier').value;
-  if(t === 'auto') t = u >= TIERS.juara.min ? 'juara' : u >= TIERS.berkelas.min ? 'berkelas' : 'keren';
+  const t = $('tier').value;
   $('card').dataset.tier = t;
   $('o-tier').textContent = TIERS[t].name; $('o-star').textContent = TIERS[t].stars;
   $('o-nama').textContent = $('nama').value || '-';
@@ -129,7 +120,7 @@ function render(){
   $('o-cabang').textContent = $('cabang').value || '-';
   $('photo').style.backgroundPositionY = $('pos').value + '%';
 }
-['nama','unit','tier','fund','barang','program','cabang','pos'].forEach(i => $(i).addEventListener('input', render));
+['nama','tier','fund','barang','program','cabang','pos'].forEach(i => $(i).addEventListener('input', render));
 
 function setPhoto(url){ $('photo').textContent=''; $('photo').style.backgroundImage = `url("${url}")`; }
 $('file').addEventListener('change', e => {
