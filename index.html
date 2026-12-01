@@ -40,7 +40,7 @@ small.h{color:#6b7b86;font-size:11px;line-height:1.4;display:block;margin-top:4p
 .tier s{text-decoration:none;margin-left:6px;letter-spacing:2px}
 .photo{position:absolute;left:26px;top:86px;width:320px;height:410px;border-radius:22px;border:7px solid #fff;
   background:#e9eef2 center 20%/cover no-repeat;box-shadow:0 12px 28px rgba(0,0,0,.28);z-index:2;display:flex;align-items:center;justify-content:center;color:#97a7b2;font-size:13px;text-align:center}
-.float{position:absolute;left:318px;width:198px;z-index:4;display:flex;flex-direction:column;gap:8px;top:100px}
+.float{position:absolute;left:318px;width:198px;z-index:4;display:flex;flex-direction:column;gap:12px;top:110px}
 .fc{background:#fff;border-radius:14px;padding:9px 13px;border-left:7px solid var(--acc);box-shadow:0 8px 18px rgba(0,0,0,.25)}
 .fc small{display:block;font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:#6b7b86}
 .fc span{display:block;font-size:14px;font-weight:800;color:var(--ink);line-height:1.2;word-break:break-word}
@@ -70,10 +70,11 @@ small.h{color:#6b7b86;font-size:11px;line-height:1.4;display:block;margin-top:4p
 
     <label>Nama</label><input id="nama" value="Nama CRO">
     <div class="row2">
-      <div><label>Jumlah Jualan (unit)</label><input id="unit" type="number" min="0" value="6"></div>
+      <div><label>Jumlah Jualan</label><input id="unit" type="number" min="0" value="6"></div>
       <div><label>Kategori</label>
         <select id="tier"><option value="auto">Otomatis</option><option value="keren">CRO Keren</option><option value="berkelas">CRO Berkelas</option><option value="juara">CRO Juara</option></select></div>
     </div>
+    <small class="h">Jumlah jualan hanya dipakai untuk menentukan kategori otomatis, tidak tampil di kartu.</small>
     <small class="h" id="rule"></small>
     <label>Cabang</label><input id="cabang" value="Jakarta">
     <label>Total Funding (Rp)</label><input id="fund" inputmode="numeric" value="1500000000">
@@ -92,7 +93,6 @@ small.h{color:#6b7b86;font-size:11px;line-height:1.4;display:block;margin-top:4p
       <div class="photo" id="photo">Foto belum dipilih</div>
       <div class="float">
         <div class="fc big"><small>TOTAL FUNDING</small><span id="o-fund"></span></div>
-        <div class="fc"><small>JUMLAH JUALAN</small><span id="o-unit"></span></div>
         <div class="fc"><small>BARANG</small><span id="o-barang"></span></div>
         <div class="fc"><small>PROGRAM</small><span id="o-program"></span></div>
         <div class="fc"><small>CABANG</small><span id="o-cabang"></span></div>
@@ -123,7 +123,6 @@ function render(){
   $('o-tier').textContent = TIERS[t].name; $('o-star').textContent = TIERS[t].stars;
   $('o-nama').textContent = $('nama').value || '-';
   $('o-nama').style.fontSize = ($('nama').value.length > 22 ? 20 : 26) + 'px';
-  $('o-unit').textContent = u + ' Unit';
   $('o-fund').textContent = rp($('fund').value);
   $('o-barang').textContent = $('barang').value || '-';
   $('o-program').textContent = $('program').value || '-';
